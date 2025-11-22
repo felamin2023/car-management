@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Backbone JS Car Showroom</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <h1>Car Showroom</h1>
+      <ul class="nav-menu">
+        <li><a href="#" onclick="app.showView('products')">Products</a></li>
+        <li>
+          <a href="#" onclick="app.showView('storefront')">Storefront</a>
+        </li>
+        <li><a href="#" onclick="app.showView('clients')">Clients</a></li>
+      </ul>
+    </nav>
+
+    <!-- Products Management View -->
+    <div id="products-view" class="view">
+      <h2 class="first">Product Management</h2>
+      <div class="form-container">
+        <form id="product-form">
+          <input type="hidden" id="product-id" />
+
+          <div class="form-group">
+            <input
+              type="number"
+              id="product-stock"
+              placeholder="Stock Quantity"
+              required
+            />
+            <div class="error-message" id="product-stock-error"></div>
+          </div>
+
+          <div class="form-group">
+            <input
+              type="number"
+              id="product-price"
+              placeholder="Price ($)"
+              required
+            />
+            <div class="error-message" id="product-price-error"></div>
+          </div>
+          <div class="form-group">
+            <textarea
+              id="product-description"
+              placeholder="Description"
+            ></textarea>
+            <div class="error-message" id="product-description-error"></div>
+          </div>
+          <div class="form-group">
+            <textarea
+              type="text"
+              id="product-name"
+              placeholder="Car Model"
+              required
+            ></textarea>
+            <div class="error-message" id="product-name-error"></div>
+          </div>
+
+          <div class="form-group first">
+            <input type="file" id="product-image" accept="image/*" required />
+            <div class="error-message" id="product-image-error"></div>
+          </div>
+
+          <div
+            class="form-group first"
+            id="image-preview-container"
+            style="display: none"
+          >
+            <img
+              id="image-preview"
+              src=""
+              alt="Preview"
+              style="max-width: 100%; max-height: 200px; border-radius: 8px"
+            />
+          </div>
+
+          <button type="submit" id="product-btn">Add Product</button>
+        </form>
+      </div>
+      <div id="products-list"></div>
+    </div>
+
+    <!-- Storefront View -->
+    <div id="storefront-view" class="view" style="display: none">
+      <h2>Store front</h2>
+      <div class="cart-section">
+        <h3>Shopping Cart</h3>
+        <div id="cart-items"></div>
+        <div class="cart-summary">
+          <p>Total: $<span id="cart-total">0.00</span></p>
+          <button id="checkout-btn" onclick="app.checkout()">
+            Proceed to Checkout
+          </button>
+        </div>
+      </div>
+      <div id="storefront-products"></div>
+    </div>
+
+    <!-- Clients Management View -->
+    <div id="clients-view" class="view" style="display: none">
+      <h2>Client Management</h2>
+      <div class="form-container">
+        <form id="client-form">
+          <input type="hidden" id="client-id" />
+          <div class="form-group">
+            <input
+              type="text"
+              id="client-name"
+              placeholder="Full Name"
+              required
+            />
+            <div class="error-message" id="client-name-error"></div>
+          </div>
+          <div class="form-group">
+            <input
+              type="email"
+              id="client-email"
+              placeholder="Email"
+              required
+            />
+            <div class="error-message" id="client-email-error"></div>
+          </div>
+          <div class="form-group">
+            <input
+              type="text"
+              id="client-phone"
+              placeholder="Phone Number"
+              required
+            />
+            <div class="error-message" id="client-phone-error"></div>
+          </div>
+          <div class="form-group">
+            <input
+              type="text"
+              id="client-address"
+              placeholder="Street Address"
+              required
+            />
+            <div class="error-message" id="client-address-error"></div>
+          </div>
+          <div class="form-group">
+            <input type="text" id="client-city" placeholder="City" required />
+            <div class="error-message" id="client-city-error"></div>
+          </div>
+          <div class="form-group">
+            <input
+              type="text"
+              id="client-zip"
+              placeholder="ZIP Code"
+              required
+            />
+            <div class="error-message" id="client-zip-error"></div>
+          </div>
+          <div class="form-group">
+            <input
+              type="text"
+              id="client-card"
+              placeholder="Card Number (Last 4 digits)"
+              required
+            />
+            <div class="error-message" id="client-card-error"></div>
+          </div>
+          <button type="submit" id="client-btn">Add Client</button>
+        </form>
+      </div>
+      <div id="clients-list"></div>
+    </div>
+
+    <!-- Notification System -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <!-- Modal Dialog -->
+    <div id="modal-dialog" class="modal-dialog" style="display: none">
+      <div class="modal-dialog-content">
+        <span class="modal-close" onclick="app.closeModal()">&times;</span>
+        <h3 id="modal-title">Notification</h3>
+        <p id="modal-message"></p>
+        <div class="modal-buttons">
+          <button
+            id="modal-btn-cancel"
+            class="modal-btn modal-btn-secondary"
+            style="display: none"
+          >
+            Cancel
+          </button>
+          <button id="modal-btn-ok" class="modal-btn modal-btn-primary">
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/backbone.js/1.3.3/backbone-min.js"></script>
+    <script src="localStorage.js"></script>
+    <script src="models.js"></script>
+    <script src="collections.js"></script>
+    <script src="views.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
